@@ -1,0 +1,146 @@
+{
+    "version": 1,
+    "name": "DiceControls",
+    "maps": [
+        {
+            "name": "KeyBoards",
+            "id": "5a1e4c39-1a73-4948-ba88-d8d5966a9c78",
+            "actions": [
+                {
+                    "name": "Roll",
+                    "type": "Button",
+                    "id": "fc9e8309-dbda-4fe2-a039-2ef02a70c82e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PlaceBuild",
+                    "type": "Button",
+                    "id": "dd2e9a9e-8066-4157-a2f5-ad5a6531ea5c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Confirm Build Action",
+                    "type": "Button",
+                    "id": "d332f861-8cc9-453c-86bf-c6f3dc78c56b",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Cancel Build Action",
+                    "type": "Button",
+                    "id": "a4f79f6d-4a7d-4e24-a7b6-d8bb1102d354",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Rotate Building Action",
+                    "type": "Button",
+                    "id": "aff84981-a780-4a00-a598-1f76c01d8656",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "LKM",
+                    "type": "Button",
+                    "id": "a4a64005-fa13-4caa-ac38-6644b550cdd3",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "96e61e39-38c7-4d6f-858a-63efbeb6b4b7",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Roll",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7bf49d4e-0ce2-4389-afcf-d2d7fb8499d7",
+                    "path": "p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PlaceBuild",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6528021d-f8a1-4b5c-90ef-08b5dfd4d74c",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Confirm Build Action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1fa9f85f-2869-4e02-86bc-468e0b3d9da3",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Cancel Build Action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f6788b07-0f4d-4a66-8356-77b97bae13e1",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Cancel Build Action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ddac084f-50af-4d79-a78c-ba7f0ad02b92",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Rotate Building Action",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3368c2fb-4c8a-485c-b8ed-6a21b551ae38",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LKM",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
