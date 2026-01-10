@@ -32,7 +32,6 @@ public class DiceResultProcessor : MonoBehaviour
         if (_playerData == null)
         {
             _playerData = PlayerData.Instance ?? new PlayerData();
-            _playerData.OnDataChanged += HandleDataChanged;
         }
     }
 
@@ -181,20 +180,6 @@ public class DiceResultProcessor : MonoBehaviour
         }
     }
 
-    private void HandleDataChanged()
-    {
-        //UpdateResourceUI();
-    }
-
-    /*private void UpdateResourceUI()
-    {
-        var uiManager = FindFirstObjectByType<ResourceUIManager>();
-        if (uiManager != null)
-        {
-            uiManager.SetPlayerData(_playerData);
-        }
-    }*/
-
     private void HighlightTopFace(DicePrefab dice)
     {
         // Реализация подсветки верхней грани
@@ -223,8 +208,6 @@ public class DiceResultProcessor : MonoBehaviour
         {
             _statusText.text = message;
         }
-
-        //Debug.Log($"[DiceResultProcessor] {message}");
     }
 
     public void LogResults()
@@ -240,13 +223,5 @@ public class DiceResultProcessor : MonoBehaviour
         sb.Append("]");
 
         Debug.Log(sb.ToString());
-    }
-
-    private void OnDestroy()
-    {
-        if (_playerData != null)
-        {
-            _playerData.OnDataChanged -= HandleDataChanged;
-        }
     }
 }

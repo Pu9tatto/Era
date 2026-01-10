@@ -152,6 +152,7 @@ public class GameHUDManager : MonoBehaviour
         switch (phase)
         {
             case GamePhase.Roll: return "апнянй";
+            case GamePhase.Collecting: return "яанп";
             case GamePhase.Upkeep: return "яндепфюмхе";
             case GamePhase.Disaster: return "аедярбхъ";
             case GamePhase.Construction: return "ярпнхрекэярбн";

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
+using System.Collections.Generic;
 
 public class PhaseManager : MonoBehaviour
 {
@@ -26,6 +27,10 @@ public class PhaseManager : MonoBehaviour
     public bool IsPhaseTransitioning => _isPhaseTransitioning;
 
     private PlayerData _playerData;
+    private DiceRollSystem _rollSystem;
+    private DiceSelectionSystem _selectionSystem;
+    private DiceResultProcessor _resultProcessor;
+    private DiceUIManager _UIManager;
 
     private void Start()
     {
@@ -38,6 +43,11 @@ public class PhaseManager : MonoBehaviour
         {
             _diceManager = FindFirstObjectByType<DiceManager>();
         }
+
+        _rollSystem = _diceManager.RollSystem;
+        _selectionSystem = _diceManager.SelectionSystem;
+        _resultProcessor = _diceManager.ResultProcessor;
+        _UIManager = _diceManager.UIManager;
 
         _playerData = PlayerData.Instance;
 
@@ -71,7 +81,8 @@ public class PhaseManager : MonoBehaviour
     {
         switch (current)
         {
-            case GamePhase.Roll: return GamePhase.Upkeep;
+            case GamePhase.Roll: return GamePhase.Collecting;
+            case GamePhase.Collecting: return GamePhase.Upkeep;
             case GamePhase.Upkeep: return GamePhase.Disaster;
             case GamePhase.Disaster: return GamePhase.Construction;
             case GamePhase.Construction: return GamePhase.Raid;
@@ -109,13 +120,15 @@ public class PhaseManager : MonoBehaviour
     {
         switch (phase)
         {
+            case GamePhase.Roll:
+                yield return StartCoroutine(ExecuteRollPhase());
+                break;
+            case GamePhase.Collecting:
+                yield return StartCoroutine(ExecuteCollectingPhase());
+                break;
             case GamePhase.Upkeep:
                 yield return StartCoroutine(ExecuteUpkeepPhase());
                 break;
-
-            case GamePhase.Roll:
-                break;
-
             case GamePhase.Disaster:
                 yield return StartCoroutine(ExecuteDisasterPhase());
                 break;
@@ -127,36 +140,31 @@ public class PhaseManager : MonoBehaviour
                 Debug.Log($"Фаза {phase} - заглушка");
                 yield return new WaitForSeconds(1f);
                 break;
-
             case GamePhase.EndRound:
                 yield return StartCoroutine(EndRound());
                 break;
         }
     }
 
-    private IEnumerator ExecuteDisasterPhase()
+    private IEnumerator ExecuteRollPhase()
     {
-        Debug.Log("=== ВЫПОЛНЕНИЕ ФАЗЫ БЕДСТВИЙ ===");
-
-        // Получаем DisasterPhaseManager
-        var disasterManager = FindFirstObjectByType<DisasterPhaseManager>();
-        if (disasterManager != null)
-        {
-            // Запускаем фазу бедствий
-            disasterManager.ExecuteDisasterPhase();
-
-            // Ждем немного для отображения логов
-            yield return new WaitForSeconds(1f);
-        }
-        else
-        {
-            Debug.LogError("DisasterPhaseManager не найден на сцене!");
-            yield return new WaitForSeconds(1f);
-        }
-
-        Debug.Log("=== ФАЗА БЕДСТВИЙ ЗАВЕРШЕНА ===");
+        Debug.Log("=== ВЫПОЛНЕНИЕ ФАЗЫ БРОСКА> ===");
+        _rollSystem.Reset();
+        _selectionSystem.ResetRerolls();
+        yield return new WaitForSeconds(1f);
+        _UIManager.UpdateUI();
     }
 
+    private IEnumerator ExecuteCollectingPhase()
+    {
+        Debug.Log("=== ФАЗА БРОСКА ЗАВЕРШЕНА ===");
+        Debug.Log("=== ВЫПОЛНЕНИЕ ФАЗЫ СБОРА> ===");
+        _selectionSystem.FinalizeSelection();
+        _resultProcessor.ProcessFinalResults(new List<DicePrefab>(_rollSystem.ActiveDice));
+        _UIManager.UpdateUI();
+        yield return new WaitForSeconds(1f);
+        Debug.Log("=== ФАЗА СБОРА ЗАВЕРШЕНА ===");
+    }
 
     private IEnumerator ExecuteUpkeepPhase()
     {
@@ -186,6 +194,29 @@ public class PhaseManager : MonoBehaviour
         }
 
         Debug.Log("=== ФАЗА СОДЕРЖАНИЯ ЗАВЕРШЕНА ===");
+    }
+
+    private IEnumerator ExecuteDisasterPhase()
+    {
+        Debug.Log("=== ВЫПОЛНЕНИЕ ФАЗЫ БЕДСТВИЙ ===");
+
+        // Получаем DisasterPhaseManager
+        var disasterManager = FindFirstObjectByType<DisasterPhaseManager>();
+        if (disasterManager != null)
+        {
+            // Запускаем фазу бедствий
+            disasterManager.ExecuteDisasterPhase();
+
+            // Ждем немного для отображения логов
+            yield return new WaitForSeconds(1f);
+        }
+        else
+        {
+            Debug.LogError("DisasterPhaseManager не найден на сцене!");
+            yield return new WaitForSeconds(1f);
+        }
+
+        Debug.Log("=== ФАЗА БЕДСТВИЙ ЗАВЕРШЕНА ===");
     }
 
     private IEnumerator EndRound()

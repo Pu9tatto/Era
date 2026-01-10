@@ -27,6 +27,7 @@ public class DiceRollSystem : MonoBehaviour
 
     private List<DicePrefab> _activeDice = new List<DicePrefab>();
     private Coroutine _rollCoroutine;
+    private bool _isFirstFrowed = false;
     private bool _isRolling = false;
     private PlayerData _playerData;
     private List<DiceType> _dices;
@@ -36,6 +37,7 @@ public class DiceRollSystem : MonoBehaviour
     public event System.Action<List<DicePrefab>> OnRollComplete;
     public event System.Action<float> OnRollProgress; // 0-1
 
+    public bool IsFirstThrowed => _isFirstFrowed;
     public bool IsRolling => _isRolling;
     public IReadOnlyList<DicePrefab> ActiveDice => _activeDice;
     public DiceRollSettings Settings => _settings;
@@ -70,6 +72,11 @@ public class DiceRollSystem : MonoBehaviour
         ValidateReferences();
     }
 
+    public void Reset()
+    {
+        _isFirstFrowed = true;
+    }
+
     public Coroutine PerformRoll(int diceCount = -1)
     {
         if (_isRolling) return null;
@@ -95,6 +102,7 @@ public class DiceRollSystem : MonoBehaviour
 
     private IEnumerator RollRoutine()
     {
+        _isFirstFrowed = false;
         _isRolling = true;
         _activeDice.Clear();
 
@@ -118,6 +126,7 @@ public class DiceRollSystem : MonoBehaviour
         yield return RerollSelectedDice(diceToReroll, rerollSettings);
 
         yield return new WaitForSeconds(_settings.stopCheckDelay);
+
         yield return WaitForDiceToStop();
 
         _isRolling = false;

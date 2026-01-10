@@ -2,6 +2,7 @@
 {
     None,
     Roll,           // Бросок кубиков
+    Collecting,     // Сбор
     Upkeep,         // Содержание (кормление)
     Disaster,       // Бедствия
     Construction,   // Строительство

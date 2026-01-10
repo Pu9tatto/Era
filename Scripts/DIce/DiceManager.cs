@@ -95,7 +95,7 @@ public class DiceManager : MonoBehaviour
             _uiManager = GetComponent<DiceUIManager>() ?? gameObject.AddComponent<DiceUIManager>();
         }
 
-        _uiManager.Initialize(_rollSystem, _selectionSystem, _resultProcessor);
+        _uiManager.Initialize(_rollSystem, _selectionSystem);
     }
 
     private void InitializeInput()

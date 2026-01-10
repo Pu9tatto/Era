@@ -5,6 +5,8 @@ using UnityEngine.UI;
 
 public class DiceUIManager : MonoBehaviour
 {
+    [SerializeField] private PhaseManager _phaseManager;
+
     [Header("Основные UI элементы")]
     [SerializeField] private Button _rollButton;
     [SerializeField] private Button _rerollButton;
@@ -22,16 +24,13 @@ public class DiceUIManager : MonoBehaviour
 
     private DiceRollSystem _rollSystem;
     private DiceSelectionSystem _selectionSystem;
-    private DiceResultProcessor _resultProcessor;
 
     public void Initialize(
         DiceRollSystem rollSystem,
-        DiceSelectionSystem selectionSystem,
-        DiceResultProcessor resultProcessor)
+        DiceSelectionSystem selectionSystem)
     {
         _rollSystem = rollSystem;
         _selectionSystem = selectionSystem;
-        _resultProcessor = resultProcessor;
 
         SetupEventListeners();
         UpdateUI();
@@ -95,16 +94,7 @@ public class DiceUIManager : MonoBehaviour
 
     private void OnConfirmButtonClicked()
     {
-        if (_selectionSystem != null && !_selectionSystem.IsFinalized)
-        {
-            _selectionSystem.FinalizeSelection();
-
-            if (_resultProcessor != null && _rollSystem != null)
-            {
-                _resultProcessor.ProcessFinalResults(new List<DicePrefab>(_rollSystem.ActiveDice));
-            }
-        }
-        
+        _phaseManager.NextPhase();
     }
 
     private void OnRerollsChanged(int remaining)
@@ -147,22 +137,22 @@ public class DiceUIManager : MonoBehaviour
     {
         bool isRolling = _rollSystem != null && _rollSystem.IsRolling;
         bool canSelect = _selectionSystem != null && _selectionSystem.CanSelect;
-        bool hasSelection = _selectionSystem != null && _selectionSystem.SelectedDice.Count > 0;
         bool isFinalized = _selectionSystem != null && _selectionSystem.IsFinalized;
+        bool isFirstThrowed = _rollSystem != null && _rollSystem.IsFirstThrowed;
 
         if (_rollButton != null)
         {
-            _rollButton.interactable = !isRolling && !isFinalized;
+            _rollButton.interactable = !isRolling && !isFinalized && isFirstThrowed;
         }
 
         if (_rerollButton != null)
         {
-            _rerollButton.interactable = !isRolling && canSelect && hasSelection;
+            _rerollButton.interactable = !isRolling && canSelect;
         }
 
         if (_confirmButton != null)
         {
-            _confirmButton.interactable = !isRolling && !isFinalized && canSelect;
+            _confirmButton.interactable = !isRolling && !isFinalized && !isFirstThrowed;
         }
     }
 
